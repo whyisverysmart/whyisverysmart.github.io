@@ -24,8 +24,8 @@ unsafe = true
 [params]
 author = "Huanyu Wang"
 info = [
-    "4th-year Undergrad @ SJTU",
     "Incoming Ph.D. Student @ CMU",
+    "B.E. in CS, B.S. in Math @ SJTU",
     "ML Systems & HPC",
 ]
 description = "Huanyu Wang's Personal Homepage"
