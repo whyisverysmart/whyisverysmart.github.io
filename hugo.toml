@@ -24,7 +24,7 @@ unsafe = true
 [params]
 author = "Huanyu Wang"
 info = [
-    "Incoming Ph.D. Student @ CMU",
+    "Ph.D. Student @ CMU",
     "B.E. in CS, B.S. in Math @ SJTU",
     "ML Systems & HPC",
 ]
