@@ -350,6 +350,89 @@ body.colorscheme-auto .hw-page .research-interests .ri-topic {
     flex: 1;
 }
 
+/* Venue names in news: weight is the only emphasis channel still free here
+   (accent is spent on links, italic on dates), so acceptances read at a
+   glance without adding a second color to the line. */
+.hw-page .news-venue {
+    font-weight: 600;
+}
+
+/* Older news, collapsed behind a "Show N more" disclosure.
+   column-reverse keeps the toggle at the bottom of the box: the hidden
+   items expand *above* it, so the control never jumps around. Browsers
+   that ignore flex on <details> fall back to toggle-then-items, which
+   still works. */
+.hw-page .news-more {
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: 6px;
+}
+
+/* Spacing between the last hidden item and the toggle. Kept as a margin on
+   the inner list rather than a gap on .news-more: Chrome wraps <details>
+   content in ::details-content, which stays a flex item when collapsed and
+   would leave a phantom gap under the toggle. */
+.hw-page .news-more .news-list {
+    margin-bottom: 6px;
+}
+
+.hw-page .news-toggle {
+    align-self: flex-start;
+    margin-left: 80px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--custom-color);
+    transition: color 0.1s ease;
+}
+
+/* Hide the native disclosure triangle (we draw our own chevron) */
+.hw-page .news-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.hw-page .news-toggle:hover,
+.hw-page .news-toggle:focus-visible {
+    color: var(--accent);
+}
+
+/* Mouse clicks leave :focus behind; only keyboard focus should show up. */
+.hw-page .news-toggle:focus {
+    outline: none;
+}
+
+.hw-page .news-toggle:focus-visible {
+    text-decoration: underline;
+}
+
+.hw-page .news-chevron {
+    font-size: 10px;
+    transition: transform 0.15s ease;
+}
+
+.hw-page .news-more[open] .news-chevron {
+    transform: rotate(180deg);
+}
+
+/* Label swaps to "Show less" when open. Toggling display (rather than
+   swapping ::after content) keeps the inactive label out of the
+   accessibility tree, so screen readers announce one label only. */
+.hw-page .news-toggle-label-open {
+    display: none;
+}
+
+.hw-page .news-more[open] .news-toggle-label {
+    display: none;
+}
+
+.hw-page .news-more[open] .news-toggle-label-open {
+    display: inline;
+}
+
 /* ===== About: timeline (education) ===== */
 .hw-page .timeline {
     display: flex;
@@ -568,7 +651,7 @@ body.colorscheme-auto .hw-page .pub-teaser {
 .hw-page .pub-venue {
     font-style: italic;
     font-size: 13.5px;
-    color: var(--custom-color);
+    font-weight: 600;
 }
 
 .hw-page .pub-links {
@@ -626,6 +709,10 @@ body.colorscheme-auto .hw-page .pub-teaser {
 
     .hw-page .news-date {
         width: 76px;
+    }
+
+    .hw-page .news-toggle {
+        margin-left: 76px;
     }
 
     .hw-page .timeline-item {
