@@ -1,7 +1,7 @@
 /* Most rules are scoped under .hw-page so they only apply inside this
    project's own content articles. Two exceptions are top-level:
-   - Color-scheme variable blocks (.colorscheme-* live on <body>).
-   - Typography baseline overrides (body, headings, container, nav, landing)
+   - The color-scheme variable block (.colorscheme-light lives on <body>).
+   - Typography baseline overrides (body, headings, container, nav)
      — the hugo-coder defaults are blog-sized (18px / 1.8 line-height /
      sans-serif); we tighten them for an academic look. */
 
@@ -9,21 +9,14 @@
    Same family Google ships, but unblocked and fast from mainland China. */
 @import url('https://fonts.loli.net/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap');
 
-/* ===== Color-scheme variables (must stay at body level) ===== */
+/* ===== Color-scheme variables (must stay at body level) =====
+   The site is pinned to light in hugo.toml (colorScheme = "light" plus
+   hideColorSchemeToggle), so only the light palette is defined. */
 .colorscheme-light {
-    --custom-bg: snow;
     --custom-color: #555;
     --accent: #C41230;
     --rule: rgba(0, 0, 0, 0.12);
     --news-bg: rgba(0, 0, 0, 0.03);
-}
-
-.colorscheme-dark {
-    --custom-bg: #2d2d2d;
-    --custom-color: #aaa;
-    --accent: #C41230;
-    --rule: rgba(255, 255, 255, 0.15);
-    --news-bg: rgba(255, 255, 255, 0.04);
 }
 
 /* ===== Global typography baseline =====
@@ -35,11 +28,6 @@ body {
     line-height: 1.5;
     font-feature-settings: "kern", "liga";
     color: #2a2a2a;
-}
-
-body.colorscheme-dark,
-body.colorscheme-auto {
-    color: #d8d8d8;
 }
 
 @media only screen and (max-width: 768px) {
@@ -92,22 +80,6 @@ p {
     font-weight: 500;
 }
 
-/* Landing page (.centered .about): the big author name + info lines.
-   Keep the name prominent, but pull the info text in to match new baseline. */
-.centered .about h1 {
-    font-size: 3.2rem;
-    line-height: 1.2;
-    margin-bottom: 1.6rem;
-}
-
-.centered .about h2 {
-    font-size: 1.6rem;
-    font-weight: 400;
-    line-height: 1.55;
-    color: var(--custom-color, #555);
-    margin: 0.4rem 0;
-}
-
 /* Footer: theme default 1.6rem feels heavy; pull to 1.3rem with muted color */
 .footer {
     font-size: 1.3rem;
@@ -131,13 +103,9 @@ a {
     color: var(--accent);
 }
 
-/* Footer links: theme sets these via `.footer a` (light) and
-   `body.colorscheme-dark/auto .footer a` (dark) with specificity high enough
-   to beat the global `a` rule above. Match its (0,2,2) specificity to win
-   the cascade across all three color schemes. */
-body.colorscheme-light .footer a,
-body.colorscheme-dark .footer a,
-body.colorscheme-auto .footer a {
+/* Footer links: theme sets `.footer a` with specificity high enough to beat
+   the global `a` rule above. Match its (0,2,2) specificity to win. */
+body.colorscheme-light .footer a {
     color: var(--accent);
 }
 
@@ -171,32 +139,6 @@ a:focus-visible {
     color: var(--accent);
 }
 
-/* Home landing page: social icons. Theme uses fa-2x (32px) — scale down. */
-.centered .about ul li .fa-2x {
-    font-size: 2.4rem;
-}
-
-.centered .about ul {
-    margin: 2.2rem 0 1rem 0;
-}
-
-.centered .about ul li a {
-    margin-left: 0.8rem;
-    margin-right: 0.8rem;
-    transition: color 0.15s ease, transform 0.15s ease;
-}
-
-.centered .about ul li a:focus {
-    color: inherit;
-    transform: none;
-}
-
-.centered .about ul li a:hover,
-.centered .about ul li a:focus-visible {
-    color: var(--accent);
-    transform: translateY(-2px);
-}
-
 /* ===== Typography (inherits body's serif baseline) ===== */
 .hw-page h2 {
     margin-top: 24px;
@@ -225,6 +167,82 @@ a:focus-visible {
     text-decoration-color: var(--accent);
 }
 
+/* ===== Identity bar (home page) =====
+   The former landing page's avatar + name + info + social row, compressed
+   into a ~120px header so the page opens with content instead of a splash.
+   Hover behaviour is carried over from the old .profile-links row, so the
+   icons still lift and turn accent on hover. */
+.hw-page .identity {
+    /* Theme sets .content header { margin-top: 6.4rem } — reset it so the
+       bar sits right under the nav. */
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 28px;
+}
+
+.hw-page .identity-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.hw-page .identity-name {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.hw-page .identity-tagline {
+    margin: 6px 0 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--custom-color);
+}
+
+.hw-page .identity-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.hw-page .identity-links .a-no-color {
+    transition: color 0.1s ease, transform 0.1s ease;
+}
+
+/* hugo.toml's social entries carry fa-2x (2em) from the old landing page;
+   pin them to a size that balances the 120px avatar. */
+.hw-page .identity-links .a-no-color i {
+    font-size: 22px;
+}
+
+.hw-page .identity-links .a-no-color:hover,
+.hw-page .identity-links .a-no-color:focus-visible {
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* ===== Page title (Publications, CV) =====
+   The theme's `.content header` is blog-sized (6.4rem top margin, 4.2rem
+   title); pull it to the identity bar's scale so inner pages open at the
+   same weight as the home page. */
+.hw-page .page-header {
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+.hw-page .page-title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
 /* ===== About: profile ===== */
 .hw-page .profile-grid {
     display: grid;
@@ -241,25 +259,6 @@ a:focus-visible {
 .hw-page .profile-text p {
     margin-top: 0;
     margin-bottom: 6px;
-}
-
-.hw-page .profile-links {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    align-items: center;
-    margin-top: 6px;
-}
-
-.hw-page .profile-links .a-no-color {
-    font-size: 20px;
-    transition: color 0.1s ease, transform 0.1s ease;
-}
-
-.hw-page .profile-links .a-no-color:hover,
-.hw-page .profile-links .a-no-color:focus-visible {
-    color: var(--accent);
-    transform: translateY(-1px);
 }
 
 .hw-page .profile-image {
@@ -305,11 +304,6 @@ a:focus-visible {
 .hw-page .research-interests .ri-topic {
     font-weight: 500;
     color: #1a1a1a;
-}
-
-body.colorscheme-dark .hw-page .research-interests .ri-topic,
-body.colorscheme-auto .hw-page .research-interests .ri-topic {
-    color: #f0f0f0;
 }
 
 .hw-page .research-interests .ri-desc {
@@ -471,10 +465,6 @@ body.colorscheme-auto .hw-page .research-interests .ri-topic {
     display: block;
 }
 
-.hw-page .timeline-icon.no-logo {
-    display: none;
-}
-
 .hw-page .timeline-content {
     line-height: 1.6;
 }
@@ -509,13 +499,6 @@ body.colorscheme-auto .hw-page .research-interests .ri-topic {
     flex-direction: column;
     align-items: center;
     gap: 24px;
-}
-
-.hw-page .pdf-description {
-    text-align: center;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
 }
 
 .hw-page .pdf-wrapper {
@@ -600,11 +583,6 @@ body.colorscheme-auto .hw-page .research-interests .ri-topic {
     overflow: hidden;
     align-self: center;
     background: rgba(0, 0, 0, 0.02);
-}
-
-body.colorscheme-dark .hw-page .pub-teaser,
-body.colorscheme-auto .hw-page .pub-teaser {
-    background: rgba(255, 255, 255, 0.03);
 }
 
 .hw-page .pub-teaser img {
@@ -694,6 +672,34 @@ body.colorscheme-auto .hw-page .pub-teaser {
         font-size: 18px;
     }
 
+    .hw-page .identity {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .hw-page .identity-avatar {
+        width: 104px;
+        height: 104px;
+    }
+
+    .hw-page .identity-name {
+        font-size: 27px;
+    }
+
+    .hw-page .page-header {
+        margin-bottom: 18px;
+    }
+
+    .hw-page .page-title {
+        font-size: 27px;
+    }
+
+    .hw-page .identity-links {
+        justify-content: center;
+    }
+
     .hw-page .profile-grid {
         grid-template-columns: 1fr;
         gap: 16px;
@@ -730,10 +736,6 @@ body.colorscheme-auto .hw-page .pub-teaser {
 
     .hw-page .pdf-container {
         gap: 16px;
-    }
-
-    .hw-page .pdf-description {
-        font-size: 18px;
     }
 
     /* PDF iframe is unreadable on small screens — hide it and show the

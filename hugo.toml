@@ -5,14 +5,6 @@ languageCode = "en"
 defaultContentLanguage = "en"
 enableEmoji = true
 
-[pagination]
-pagerSize = 6
-
-[services]
-[services.disqus]
-# Enable Disqus comments
-# shortname = "WHY"
-
 [markup]
 [markup.highlight]
 noClasses = false
@@ -23,24 +15,18 @@ unsafe = true
 
 [params]
 author = "Huanyu Wang"
-info = [
-    "Ph.D. Student @ CMU",
-    "B.E. in CS, B.S. in Math @ SJTU",
-    "ML Systems & HPC",
-]
+info = "Ph.D. Student @ CMU | ML Systems & HPC"
 description = "Huanyu Wang's Personal Homepage"
 keywords = "personal,academic"
+# Social-share preview image (og:image / twitter:image), used site-wide
+images = ["assets/avatar.jpg"]
 avatarURL = "/assets/avatar.jpg"
 faviconSVG = "/assets/favicon.svg"
 since = 2025
 rtl = false
 colorScheme = "light"
 hideColorSchemeToggle = true
-maxSeeAlsoItems = 5
 customCSS = ["css/custom.css"]
-customSCSS = []
-customJS = []
-customRemoteJS = []
 
 
 
@@ -179,16 +165,11 @@ url = "mailto:whyisverysmart@gmail.com"
 languageName = ":uk:"
 
 [[languages.en.menu.main]]
-name = "About"
-weight = 1
-url = "about/"
-
-[[languages.en.menu.main]]
 name = "Publications"
-weight = 2
+weight = 1
 url = "publications/"
 
 [[languages.en.menu.main]]
 name = "CV"
-weight = 3
+weight = 2
 url = "cv/"

@@ -1,0 +1,29 @@
+{{/* Compact identity header for the home page: avatar, name, tagline and
+     social links, all driven by hugo.toml so the links live in one place. */}}
+<header class="identity">
+  {{ with .Site.Params.avatarURL }}
+    <img class="identity-avatar" src="{{ . | relURL }}" alt="{{ $.Site.Params.author }}" width="120" height="120">
+  {{ end }}
+
+  <div class="identity-text">
+    <h1 class="identity-name">{{ .Site.Params.author }}</h1>
+
+    {{ with .Site.Params.info }}
+      <p class="identity-tagline">
+        {{- if reflect.IsSlice . }}{{ delimit . " · " }}{{ else }}{{ . }}{{ end -}}
+      </p>
+    {{ end }}
+
+    {{ with .Site.Params.social }}
+      <div class="identity-links">
+        {{ range sort . "weight" }}
+          <a href="{{ .url | safeURL }}" class="a-no-color" aria-label="{{ .name }}"
+             {{- with .target }} target="{{ . }}"{{ end }}
+             {{- with .rel }} rel="{{ . }}"{{ end }}>
+            <i class="{{ .icon }}" aria-hidden="true"></i>
+          </a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</header>
