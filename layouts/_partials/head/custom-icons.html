@@ -1,0 +1,6 @@
+{{/* This site currently ships one SVG favicon. Keep the head aligned with
+     the files that actually exist instead of emitting the theme's optional
+     PNG, Apple touch icon, manifest, and Safari mask defaults. */}}
+{{ with .Site.Params.faviconSVG }}
+  <link rel="icon" type="image/svg+xml" href="{{ . | relURL }}" sizes="any">
+{{ end }}
