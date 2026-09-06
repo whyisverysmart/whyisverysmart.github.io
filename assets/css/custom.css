@@ -204,14 +204,10 @@ a:focus-visible {
     padding-left: 12px;
 }
 
-/* One shared inset controls every content block below a home-page section
-   heading. Components remain free to keep their own internal padding/gaps. */
-.hw-page.hw-home {
-    --home-section-indent: 24px;
-}
-
-.hw-page.hw-home .home-section-content {
-    margin-inline-start: var(--home-section-indent);
+/* One shared inset controls content below section headings across the home
+   and Publications pages. Components keep their own internal padding/gaps. */
+.hw-page {
+    --section-content-indent: 24px;
 }
 
 .hw-page a {
@@ -614,14 +610,6 @@ a:focus-visible {
 }
 
 /* ===== Publications ===== */
-/* Opt the publications page's own h2 out of the accent marker
-   (About's "Selected Publications" h2 keeps the marker for consistency
-   with other About sections). */
-.hw-page .pub-section-title {
-    border-left: none;
-    padding-left: 0;
-}
-
 .hw-page .publication-list {
     list-style: none;
     padding: 0;
@@ -727,10 +715,16 @@ a:focus-visible {
     text-decoration: underline;
 }
 
+/* Kept after component margin declarations so every opted-in section uses
+   the same logical inset without specificity hacks. */
+.hw-page .section-content {
+    margin-inline-start: var(--section-content-indent);
+}
+
 /* ===== Responsive: <= 768px ===== */
 @media (max-width: 768px) {
-    .hw-page.hw-home {
-        --home-section-indent: 16px;
+    .hw-page {
+        --section-content-indent: 16px;
     }
 
     .hw-page h2 {
