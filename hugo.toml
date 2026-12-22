@@ -15,7 +15,7 @@ unsafe = true
 
 [params]
 author = "Huanyu Wang"
-info = "Ph.D. Student @ CMU | ML Systems & HPC"
+info = "Ph.D. Student @ CMU | Physical AI & ML systems"
 description = "Huanyu Wang's Personal Homepage"
 keywords = "personal,academic"
 # Social-share preview image (og:image / twitter:image), used site-wide

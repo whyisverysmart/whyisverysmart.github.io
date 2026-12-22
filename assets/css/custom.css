@@ -723,6 +723,15 @@ a:focus-visible {
 
 /* ===== Responsive: <= 768px ===== */
 @media (max-width: 768px) {
+    .navigation {
+        line-height: 4rem;
+    }
+
+    .navigation a {
+        font-family: inherit;
+        font-size: inherit;
+    }
+
     .hw-page {
         --section-content-indent: 16px;
     }
@@ -735,9 +744,7 @@ a:focus-visible {
     }
 
     .hw-page .identity {
-        flex-direction: column;
-        text-align: center;
-        gap: 14px;
+        gap: 22px;
         margin-bottom: 20px;
     }
 
@@ -750,6 +757,12 @@ a:focus-visible {
         font-size: 27px;
     }
 
+    .hw-page .identity-tagline {
+        font-size: clamp(13.5px, 4.25vw, 15px);
+        text-align: inherit;
+        text-wrap: balance;
+    }
+
     .hw-page .page-header {
         margin-bottom: 18px;
     }
@@ -759,16 +772,37 @@ a:focus-visible {
     }
 
     .hw-page .identity-links {
-        justify-content: center;
+        gap: 4px;
+        margin-top: 4px;
+    }
+
+    .hw-page .identity-links a {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
     }
 
     .hw-page .profile-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr) max(220px, 30vw);
         gap: 16px;
     }
 
-    .hw-page .profile-image {
-        max-width: 200px;
+    /* Avoid stretched word spacing in narrow paragraphs. */
+    .hw-page .profile-text p {
+        text-align: start;
+        text-wrap: pretty;
+        hyphens: manual;
+    }
+
+    .hw-page .profile-text p:last-child {
+        margin-bottom: 0;
+    }
+
+    .hw-page .profile-image img {
+        display: block;
+        width: 100%;
+        height: auto;
     }
 
     .hw-page .news-box {
@@ -781,6 +815,17 @@ a:focus-visible {
 
     .hw-page .news-toggle {
         margin-left: 76px;
+    }
+
+    .hw-page .timeline-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2px 16px;
+    }
+
+    .hw-page .timeline-detail {
+        padding-left: 1.2em;
+        text-indent: -1.2em;
+        text-wrap: pretty;
     }
 
     .hw-page .timeline-icon {
@@ -835,5 +880,46 @@ a:focus-visible {
 
     .hw-page .pub-details {
         line-height: 1.5;
+        text-wrap: pretty;
+    }
+}
+
+/* Stack the photo once the biography column would become too narrow. */
+@media (max-width: 680px) {
+    .hw-page .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hw-page .profile-image {
+        max-width: clamp(232px, 68vw, 300px);
+    }
+}
+
+@media (max-width: 520px) {
+    .hw-page .identity {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+        margin-bottom: 12px;
+    }
+
+    .hw-page .identity-links {
+        justify-content: center;
+    }
+
+    /* Give long paper titles and degree names the full line on phones. */
+    .hw-page .publication-item {
+        grid-template-columns: 1fr;
+        grid-template-areas: "details" "date";
+        row-gap: 2px;
+    }
+
+    .hw-page .timeline-item {
+        grid-template-columns: 1fr;
+    }
+
+    .hw-page .pub-date,
+    .hw-page .timeline-time {
+        text-align: start;
     }
 }

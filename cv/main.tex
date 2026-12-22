@@ -1,0 +1,68 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=17mm,top=17mm,bottom=14mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Huanyu Wang | Curriculum Vitae},pdfauthor={Huanyu Wang}}
+\pagestyle{empty}
+\linespread{1.14}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\definecolor{ink}{HTML}{19191D}
+\definecolor{accent}{HTML}{941E32}
+\definecolor{muted}{HTML}{44464B}
+\definecolor{rulegray}{HTML}{B7B6B4}
+\newcommand{\sep}{\enspace\textcolor{muted}{\textperiodcentered}\enspace}
+\newcommand{\link}[2]{\href{#1}{\textcolor{accent}{#2}}}
+\newcommand{\cvsection}[1]{\par\vspace{16pt}{\fontsize{14}{17}\selectfont\bfseries \strut #1\par}\vspace{0pt}{\color{rulegray}\hrule height .5pt}\vspace{7pt}}
+\newcommand{\role}[3]{\par\textbf{#1}\hfill{\small\color{muted}#3}\par{\small\color{muted}#2\par}}
+\newcommand{\gap}{\par\vspace{12pt}}
+\newcommand{\paper}[4]{\par{\fontsize{10.7}{13}\selectfont\bfseries\href{#1}{#2}\par}{\fontsize{10.3}{12.6}\selectfont #3\par}{\small #4\par}}
+\newcommand{\me}{\textbf{Huanyu Wang}}
+\begin{document}
+\raggedright\color{ink}
+{\centering
+{\fontsize{23}{27}\selectfont\bfseries Huanyu Wang\par}
+\vspace{5pt}
+{\small\link{mailto:whyisverysmart@gmail.com}{whyisverysmart@gmail.com}\sep
+\link{tel:+14122512116}{+1 (412) 251-2116}\sep
+\link{https://github.com/whyisverysmart}{github.com/whyisverysmart}\par}}
+
+\cvsection{Education}
+\textbf{Carnegie Mellon University}, Pittsburgh, PA\hfill{\small\color{muted}Aug. 2026 -- Present}\par
+Ph.D. in Electrical and Computer Engineering\sep Advised by Prof. \href{https://www.andrew.cmu.edu/user/beidic/}{Beidi Chen}\par
+\gap
+\textbf{Shanghai Jiao Tong University}, Shanghai, China\hfill{\small\color{muted}Sep. 2022 -- Jun. 2026}\par
+B.E. in Computer Science (IEEE Honor Class) and B.S. in Applied Mathematics\par
+{\small\color{muted}GPA \enspace 90.2/100 (major)\sep 90.0/100 (overall)\par}
+\gap
+\textbf{\href{https://fz.sjtu.edu.cn/}{High School Affiliated to Shanghai Jiao Tong University}}, Shanghai, China\hfill{\small\color{muted}Sep. 2019 -- Jun. 2022}\par
+Ranked among the top 100 students on Shanghai's college entrance exam.\par
+
+\cvsection{Publications}
+\paper{https://arxiv.org/abs/2508.06038}
+{Fourier Compressor: Frequency-Domain Visual Token Compression for Vision-Language Models}
+{\me, Jushi Kai, Haoli Bai, Lu Hou, Bo Jiang, Ziwei He, Zhouhan Lin}
+{\textit{ECCV 2026 (Spotlight)}\sep \link{https://arxiv.org/abs/2508.06038}{arXiv:2508.06038}\sep \link{https://github.com/whyisverysmart/Fourier-Compressor}{Code}}
+\gap
+\paper{https://aclanthology.org/2026.emnlp-main.524/}
+{One Size Does Not Fit All: Token-Wise Adaptive Compression for KV Cache}
+{Liming Lu, Kaixi Qiu, Jiayu Zhou, Jushi Kai, Haoyan Zhang, Jingzhi Wang, \me, Bo Jiang, Jingwen~Leng, Ziwei~He, Zhouhan~Lin}
+{\textit{EMNLP 2026 (Main Conference)}\sep \link{https://aclanthology.org/2026.emnlp-main.524/}{ACL Anthology}}
+
+\cvsection{Research Experience}
+\role{Graduate Research Assistant}{InfiniAI Lab, Carnegie Mellon University\sep Prof. Beidi Chen}{Aug. 2026 -- Present}
+LLM agents for physics-based robot simulation
+\gap
+\role{Research Intern}{InfiniAI Lab, Carnegie Mellon University\sep Prof. Beidi Chen}{Mar. 2025 -- Jun. 2026}
+Decentralized request routing across independent LLM services
+\gap
+\role{Undergraduate Research Assistant}{LUMIA Lab, Shanghai Jiao Tong University\sep Prof. Zhouhan Lin}{Oct. 2024 -- Jun. 2026}
+Frequency-domain token compression for vision-language models
+
+\cvsection{Industry Experience}
+\role{Software Development Intern}{Gauss Lab, Huawei Technologies Ltd.}{Jul. 2024 -- Sep. 2024}
+Contributed to the development of GaussDB.
+\end{document}
