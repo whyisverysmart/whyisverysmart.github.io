@@ -156,13 +156,6 @@ a {
     color: var(--accent);
 }
 
-/* Footer links: theme sets `.footer a` with specificity high enough to beat
-   the global `a` rule above. Match its (0,2,2) specificity to win. */
-body.colorscheme-light .footer a {
-    color: var(--accent);
-    font-weight: 400;
-}
-
 /* Underline behavior: theme writes `a:focus, a:hover { underline }`, which
    causes the underline to stay after a mouse click (the link keeps :focus).
    Suppress :focus underline for mouse clicks; keep underline on :hover and
@@ -259,10 +252,30 @@ a:focus-visible {
 }
 
 .hw-page .identity-tagline {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.9em;
+    overflow: hidden;
+    text-align: inherit;
     margin: 6px 0 0 0;
     font-size: 15px;
     line-height: 1.5;
     color: var(--custom-color);
+}
+
+/* Each wrapped phrase fills its line, clipping the divider in the left gutter. */
+.hw-page .identity-tagline span {
+    flex: auto;
+    position: relative;
+}
+
+.hw-page .identity-tagline span + span::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -0.45em;
+    top: 0.25em;
+    height: 1em;
+    border-inline-start: 1px solid;
 }
 
 .hw-page .identity-links {
@@ -322,6 +335,12 @@ a:focus-visible {
     margin-bottom: 6px;
 }
 
+/* Let long institution names wrap at spaces, never inside a word. */
+.hw-page .profile-text a {
+    -webkit-hyphens: none;
+    hyphens: none;
+}
+
 .hw-page .profile-image {
     justify-self: center;
     max-width: 240px;
@@ -329,6 +348,8 @@ a:focus-visible {
 }
 
 .hw-page .profile-image img {
+    width: 100%;
+    height: auto;
     border-radius: 6px;
     object-fit: cover;
 }
@@ -361,7 +382,7 @@ a:focus-visible {
 }
 
 .hw-page .research-interests .ri-topic {
-    font-weight: 450;
+    font-weight: 550;
     color: #1a1a1a;
 }
 
@@ -759,8 +780,6 @@ a:focus-visible {
 
     .hw-page .identity-tagline {
         font-size: clamp(13.5px, 4.25vw, 15px);
-        text-align: inherit;
-        text-wrap: balance;
     }
 
     .hw-page .page-header {
@@ -791,8 +810,12 @@ a:focus-visible {
     /* Avoid stretched word spacing in narrow paragraphs. */
     .hw-page .profile-text p {
         text-align: start;
-        text-wrap: pretty;
         hyphens: manual;
+    }
+
+    /* Keep titles with names and short lab names intact on narrow screens. */
+    .hw-page .profile-text .keep-together {
+        white-space: nowrap;
     }
 
     .hw-page .profile-text p:last-child {
@@ -801,8 +824,6 @@ a:focus-visible {
 
     .hw-page .profile-image img {
         display: block;
-        width: 100%;
-        height: auto;
     }
 
     .hw-page .news-box {
@@ -830,6 +851,10 @@ a:focus-visible {
 
     .hw-page .timeline-icon {
         display: none;
+    }
+
+    .hw-page .research-interests {
+        gap: 10px;
     }
 
     .hw-page .research-interests li {
@@ -891,7 +916,7 @@ a:focus-visible {
     }
 
     .hw-page .profile-image {
-        max-width: clamp(232px, 68vw, 300px);
+        max-width: clamp(232px, 68vw, 268px);
     }
 }
 
@@ -901,6 +926,11 @@ a:focus-visible {
         text-align: center;
         gap: 14px;
         margin-bottom: 12px;
+    }
+
+    .hw-page .identity-avatar {
+        width: 116px;
+        height: 116px;
     }
 
     .hw-page .identity-links {

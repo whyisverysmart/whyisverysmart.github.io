@@ -4,28 +4,12 @@ title: Publications
 
 <div class="publication-container">
     <h2>Selected Publications</h2>
-    <ul class="publication-list section-content">
-        <li class="publication-item">
-            <figure class="pub-teaser">
-                <img src="/assets/teasers/fourier-compressor.png" alt="Fourier Compressor teaser">
-            </figure>
-            <div class="pub-details">
-                <span class="pub-title">Fourier Compressor: Frequency-Domain Visual Token Compression for Vision-Language Models</span><br>
-                <span class="pub-authors"><span class="me">Huanyu Wang</span>, Jushi Kai, Haoli Bai, Lu Hou, Bo Jiang, Ziwei He, Zhouhan Lin</span><br>
-                <span class="pub-venue">ECCV 2026 (Spotlight)</span>
-                <span class="pub-links">
-                    <a href="https://arxiv.org/abs/2508.06038" target="_blank">[Paper]</a>
-                    <a href="https://github.com/whyisverysmart/Fourier-Compressor" target="_blank">[Code]</a>
-                </span>
-            </div>
-            <time class="pub-date" datetime="2026-06">Jun. 2026</time>
-        </li>
-    </ul>
+    {{< selected-publications >}}
     <h2>Co-authored Publications</h2>
     <ul class="publication-list section-content">
         <li class="publication-item">
             <figure class="pub-teaser">
-                <img src="/assets/teasers/dynakv.png" alt="DynaKV teaser">
+                {{< site-image src="/assets/teasers/dynakv.png" alt="DynaKV teaser" width=220 lazy=true >}}
             </figure>
             <div class="pub-details">
                 <span class="pub-title">One Size Does Not Fit All: Token-Wise Adaptive Compression for KV Cache</span><br>

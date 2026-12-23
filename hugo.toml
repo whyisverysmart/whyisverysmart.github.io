@@ -4,6 +4,17 @@ theme = "hugo-coder"
 languageCode = "en"
 defaultContentLanguage = "en"
 enableEmoji = true
+enableGitInfo = true
+
+# Let Hugo resize the originals while preserving their public /assets/ URLs.
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.mounts]]
+source = "static/assets"
+target = "assets/images"
+includeFiles = ["**.jpg", "**.png"]
 
 [markup]
 [markup.highlight]
@@ -15,7 +26,7 @@ unsafe = true
 
 [params]
 author = "Huanyu Wang"
-info = "Ph.D. Student @ CMU | Physical AI & ML systems"
+info = ["Ph.D. Student @ CMU", "Physical AI & ML Systems"]
 description = "Huanyu Wang's Personal Homepage"
 keywords = "personal,academic"
 # Social-share preview image (og:image / twitter:image), used site-wide

@@ -1,0 +1,10 @@
+{{/* Width is the largest rendered size in CSS pixels. */}}
+{{- $image := resources.Get (replace .src "/assets/" "images/") -}}
+{{- $small := $image.Resize (printf "%dx webp lanczos q90" .width) -}}
+{{- $medium := $image.Resize (printf "%dx webp lanczos q85" (mul .width 2)) -}}
+{{- $large := $image.Resize (printf "%dx webp lanczos q85" (mul .width 3)) -}}
+<img src="{{ $small.RelPermalink }}"
+     srcset="{{ $medium.RelPermalink }} 2x, {{ $large.RelPermalink }} 3x"
+     width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ .alt }}"
+     {{ with .class }}class="{{ . }}"{{ end }}
+     {{ if .lazy }}loading="lazy"{{ end }}>
