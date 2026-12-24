@@ -983,7 +983,11 @@ a:focus-visible {
         justify-content: center;
     }
 
-    /* Keep the date beside the venue and give the links their own row. */
+    .hw-page .publication-list {
+        container-type: inline-size;
+    }
+
+    /* On narrow phones, keep all three links on their own row. */
     .hw-page .publication-item {
         grid-template-areas:
             "title   title"
@@ -992,6 +996,21 @@ a:focus-visible {
             "links   links";
         gap: 2px 8px;
         align-items: baseline;
+    }
+
+    /* Use the available text width after page margins and section padding. */
+    @container (min-width: 304px) {
+        .hw-page .publication-item {
+            grid-template-areas:
+                "title   title"
+                "authors authors"
+                "venue   links"
+                "date    date";
+        }
+
+        .hw-page .pub-date {
+            text-align: start;
+        }
     }
 
     .hw-page .pub-details {
@@ -1017,7 +1036,7 @@ a:focus-visible {
 
     .hw-page .pub-links {
         grid-area: links;
-        gap: 14px;
+        gap: 12px;
     }
 
     .hw-page .timeline-item {
