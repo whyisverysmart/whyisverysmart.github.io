@@ -162,9 +162,17 @@ target = "_blank"
 rel = "noopener noreferrer"
 
 [[params.social]]
+name = "RedNote (小红书)"
+icon = "icon-xiaohongshu"
+weight = 5
+url = "https://www.xiaohongshu.com/user/profile/6453aa1d000000001002ac4e"
+target = "_blank"
+rel = "noopener noreferrer"
+
+[[params.social]]
 name = "Email"
 icon = "fa-solid fa-envelope fa-2x"
-weight = 5
+weight = 6
 url = "mailto:whyisverysmart@gmail.com"
 
 

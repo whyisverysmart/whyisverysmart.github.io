@@ -2,7 +2,7 @@
      social links, all driven by hugo.toml so the links live in one place. */}}
 <header class="identity">
   {{ with .Site.Params.avatarURL }}
-    {{ partial "site-image.html" (dict "src" . "alt" $.Site.Params.author "width" 120 "class" "identity-avatar") }}
+    {{ partial "site-image.html" (dict "src" . "alt" $.Site.Params.author "width" 128 "class" "identity-avatar") }}
   {{ end }}
 
   <div class="identity-text">
