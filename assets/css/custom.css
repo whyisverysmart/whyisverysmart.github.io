@@ -728,6 +728,7 @@ a:focus-visible {
 }
 
 .hw-page .pub-venue {
+    margin-right: 6px;
     font-style: italic;
     font-size: 13.5px;
     font-weight: 600;
@@ -736,7 +737,6 @@ a:focus-visible {
 .hw-page .pub-links {
     display: inline-flex;
     gap: 10px;
-    margin-left: 6px;
 }
 
 .hw-page .pub-links a {
@@ -983,18 +983,47 @@ a:focus-visible {
         justify-content: center;
     }
 
-    /* Give long paper titles and degree names the full line on phones. */
+    /* Keep the date beside the venue and give the links their own row. */
     .hw-page .publication-item {
-        grid-template-columns: 1fr;
-        grid-template-areas: "details" "date";
-        row-gap: 2px;
+        grid-template-areas:
+            "title   title"
+            "authors authors"
+            "venue   date"
+            "links   links";
+        gap: 2px 8px;
+        align-items: baseline;
+    }
+
+    .hw-page .pub-details {
+        display: contents;
+    }
+
+    .hw-page .pub-details br {
+        display: none;
+    }
+
+    .hw-page .pub-title {
+        grid-area: title;
+    }
+
+    .hw-page .pub-authors {
+        grid-area: authors;
+    }
+
+    .hw-page .pub-venue {
+        grid-area: venue;
+        margin-right: 0;
+    }
+
+    .hw-page .pub-links {
+        grid-area: links;
+        gap: 14px;
     }
 
     .hw-page .timeline-item {
         grid-template-columns: 1fr;
     }
 
-    .hw-page .pub-date,
     .hw-page .timeline-time {
         text-align: start;
     }

@@ -19,7 +19,10 @@
 \newcommand{\cvsection}[1]{\par\vspace{16pt}{\fontsize{14}{17}\selectfont\bfseries \strut #1\par}\vspace{0pt}{\color{rulegray}\hrule height .5pt}\vspace{7pt}}
 \newcommand{\role}[3]{\par\textbf{#1}\hfill{\small\color{muted}#3}\par{\small\color{muted}#2\par}}
 \newcommand{\gap}{\par\vspace{12pt}}
-\newcommand{\paper}[4]{\par{\fontsize{10.7}{13}\selectfont\bfseries\href{#1}{#2}\par}{\fontsize{10.3}{12.6}\selectfont #3\par}{\small #4\par}}
+\newcommand{\paper}[4]{%
+  \par{\fontsize{10.7}{13}\selectfont\bfseries #1\par}
+  {\fontsize{10.3}{12.6}\selectfont #2\par}
+  {\small\textit{#3}\hfill\mbox{#4}\par}}
 \newcommand{\me}{\textbf{Huanyu Wang}}
 \begin{document}
 \raggedright\color{ink}
@@ -42,15 +45,19 @@ B.E. in Computer Science (IEEE Honor Class) and B.S. in Applied Mathematics\par
 Ranked among the top 100 students on Shanghai's college entrance exam.\par
 
 \cvsection{Publications}
-\paper{https://arxiv.org/abs/2508.06038}
-{Fourier Compressor: Frequency-Domain Visual Token Compression for Vision-Language Models}
+\paper{Fourier Compressor: Frequency-Domain Visual Token Compression for Vision-Language Models}
 {\me, Jushi Kai, Haoli Bai, Lu Hou, Bo Jiang, Ziwei He, Zhouhan Lin}
-{\textit{ECCV 2026 (Spotlight)}\sep \link{https://arxiv.org/abs/2508.06038}{arXiv:2508.06038}\sep \link{https://github.com/whyisverysmart/Fourier-Compressor}{Code}}
+{ECCV 2026 (Spotlight)}
+{\link{https://link.springer.com/chapter/10.1007/978-3-032-37035-8_16}{Paper}\sep
+ \link{https://arxiv.org/abs/2508.06038}{arXiv}\sep
+ \link{https://github.com/whyisverysmart/Fourier-Compressor}{Code}}
 \gap
-\paper{https://aclanthology.org/2026.emnlp-main.524/}
-{One Size Does Not Fit All: Token-Wise Adaptive Compression for KV Cache}
+\paper{One Size Does Not Fit All: Token-Wise Adaptive Compression for KV Cache}
 {Liming Lu, Kaixi Qiu, Jiayu Zhou, Jushi Kai, Haoyan Zhang, Jingzhi Wang, \me, Bo Jiang, Jingwen~Leng, Ziwei~He, Zhouhan~Lin}
-{\textit{EMNLP 2026 (Main Conference)}\sep \link{https://aclanthology.org/2026.emnlp-main.524/}{ACL Anthology}}
+{EMNLP 2026 (Main Conference)}
+{\link{https://aclanthology.org/2026.emnlp-main.524/}{Paper}\sep
+ \link{https://arxiv.org/abs/2603.04411}{arXiv}\sep
+ \link{https://github.com/LUMIA-Group/DynaKV}{Code}}
 
 \cvsection{Research Experience}
 \role{Graduate Research Assistant}{InfiniAI Lab, Carnegie Mellon University\sep Prof. Beidi Chen}{Aug. 2026 -- Present}
